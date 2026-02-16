@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Movie Review Website</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+}
+
+header {
+    background: #e50914;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    margin: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.filter {
+    padding: 15px;
+    text-align: center;
+}
+
+select {
+    padding: 6px;
+    font-size: 16px;
+}
+
+.movies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.movie-card {
+    background: #222;
+    border-radius: 10px;
+    padding: 10px;
+    transition: transform 0.3s;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+.movie-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.stars span {
+    font-size: 22px;
+    cursor: pointer;
+    color: gray;
+}
+
+.stars span.active {
+    color: gold;
+}
+
+iframe {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎬 Movie Review Hub</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Movies</a>
+        <a href="#">Reviews</a>
+        <a href="#">Top Rated</a>
+        <a href="#">Trailers</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<div class="filter">
+    <label>Filter by Genre:</label>
+    <select id="genreFilter">
+        <option value="all">All</option>
+        <option value="Action">Action</option>
+        <option value="Drama">Drama</option>
+        <option value="Sci-Fi">Sci-Fi</option>
+    </select>
+</div>
+
+<div class="movies" id="movieList"></div>
+
+<script>
+const movies = [
+    {
+        title: "Inception",
+        genre: "Sci-Fi",
+        image: "https://i.imgur.com/YoHpD7C.jpg",
+        trailer: "https://www.youtube.com/embed/YoHD9XEInc0"
+    },
+    {
+        title: "Gladiator",
+        genre: "Action",
+        image: "https://i.imgur.com/67ZQp7K.jpg",
+        trailer: "https://www.youtube.com/embed/owK1qxDselE"
+    },
+    {
+        title: "Forrest Gump",
+        genre: "Drama",
+        image: "https://i.imgur.com/eEslKSw.jpg",
+        trailer: "https://www.youtube.com/embed/bLvqoHBptjg"
+    }
+];
+
+const movieList = document.getElementById("movieList");
+const genreFilter = document.getElementById("genreFilter");
+
+function loadMovies(filter = "all") {
+    movieList.innerHTML = "";
+
+    movies
+        .filter(movie => filter === "all" || movie.genre === filter)
+        .forEach(movie => {
+            const card = document.createElement("div");
+            card.className = "movie-card";
+
+            card.innerHTML = `
+                <img src="${movie.image}">
+                <h3>${movie.title}</h3>
+                <p>Genre: ${movie.genre}</p>
+
+                <div class="stars">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+
+                <iframe src="${movie.trailer}" allowfullscreen></iframe>
+            `;
+
+            const stars = card.querySelectorAll(".stars span");
+            stars.forEach((star, index) => {
+                star.addEventListener("click", () => {
+                    stars.forEach(s => s.classList.remove("active"));
+                    for (let i = 0; i <= index; i++) {
+                        stars[i].classList.add("active");
+                    }
+                });
+            });
+
+            movieList.appendChild(card);
+        });
+}
+
+genreFilter.addEventListener("change", () => {
+    loadMovies(genreFilter.value);
+});
+
+loadMovies();
+</script>
+
+</body>
+</html>
+
